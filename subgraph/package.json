@@ -1,16 +1,13 @@
 {
   "name": "truststream-subgraph",
   "version": "1.0.0",
-  "description": "TrustStream content verification subgraph",
   "scripts": {
     "codegen": "graph codegen",
     "build": "graph build",
-    "deploy": "graph deploy --node https://api.thegraph.com/deploy/ --ipfs https://api.thegraph.com/ipfs/",
-    "create-local": "graph create --node http://localhost:8020/ truststream",
-    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 truststream"
+    "deploy": "graph deploy --studio truststream"
   },
   "dependencies": {
-    "@graphprotocol/graph-cli": "^0.71.0",
-    "@graphprotocol/graph-ts": "^0.31.0"
+    "@graphprotocol/graph-cli": "^0.68.0",
+    "@graphprotocol/graph-ts": "^0.32.0"
   }
 }

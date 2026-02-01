@@ -62,29 +62,13 @@ npm run deploy
 
 ## GraphQL Queries
 
-### Get top verifiers by reputation
+### Get top content by score
 ```graphql
 {
-  stakers(first: 10, orderBy: reputationScore, orderDirection: desc) {
-    id
-    reputationScore
-    totalVotes
-    authenticVotes
-    totalStaked
-  }
-}
-```
-
-### Get content with vote statistics
-```graphql
-{
-  contents(first: 10, orderBy: score, orderDirection: desc) {
+  contents(orderBy: score, orderDirection: desc) {
     id
     creator
     score
-    voteCount
-    authenticVotes
-    fakeVotes
   }
 }
 ```
@@ -93,11 +77,20 @@ npm run deploy
 ```graphql
 {
   votes(first: 20, orderBy: timestamp, orderDirection: desc) {
-    id
     voter
-    isAuthentic
+    authentic
     weight
     content { id }
+  }
+}
+```
+
+### Get staker info
+```graphql
+{
+  stakes(first: 10, orderBy: amount, orderDirection: desc) {
+    user
+    amount
   }
 }
 ```
@@ -125,10 +118,11 @@ truststream/
 ├── test/
 │   └── TrustStream.test.js  # Full test suite
 ├── subgraph/
-│   ├── src/trust-stream.ts  # Event handlers
-│   ├── schema.graphql       # GraphQL schema
-│   ├── subgraph.yaml        # Subgraph config
-│   └── abis/TrustStream.json
+│   ├── src/mapping.ts      # Event handlers
+│   ├── schema.graphql      # GraphQL entities
+│   ├── subgraph.yaml       # Subgraph config
+│   ├── package.json
+│   └── tsconfig.json
 ├── hardhat.config.js
 └── package.json
 ```
