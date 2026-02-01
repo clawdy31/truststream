@@ -1,0 +1,83 @@
+# TrustStream GraphQL Schema
+
+type Content @entity {
+  id: ID!
+  creator: Bytes!
+  contentHash: Bytes!
+  ipfsUri: String!
+  score: BigInt!
+  voteCount: Int!
+  authenticVotes: Int!
+  fakeVotes: Int!
+  createdAt: BigInt!
+  votes: [Vote!]! @derivedFrom(field: "content")
+  reputation: Reputation @derivedFrom(field: "content")
+}
+
+type Vote @entity {
+  id: ID!
+  content: Content!
+  voter: Staker!
+  isAuthentic: Boolean!
+  weight: BigInt!
+  timestamp: BigInt!
+}
+
+type Staker @entity {
+  id: ID!
+  totalStaked: BigInt!
+  totalVotes: Int!
+  authenticVotes: Int!
+  fakeVotes: Int!
+  totalWeightAuthentic: BigInt!
+  totalWeightFake: BigInt!
+  reputationScore: BigInt!
+  slashCount: Int!
+  slashedAmount: BigInt!
+  lastActionTime: BigInt!
+  stakedAt: BigInt!
+  withdrawals: [Withdrawal!]! @derivedFrom(field: "staker")
+}
+
+type Withdrawal @entity {
+  id: ID!
+  staker: Staker!
+  amount: BigInt!
+  unlockTime: BigInt!
+  completedAt: BigInt
+  status: String!
+}
+
+type Slash @entity {
+  id: ID!
+  staker: Staker!
+  amount: BigInt!
+  reason: String!
+  timestamp: BigInt!
+}
+
+type Leaderboard @entity {
+  id: ID!
+  staker: Staker!
+  reputationScore: BigInt!
+  rank: Int!
+}
+
+type DailyStats @entity {
+  id: ID! # format: YYYY-MM-DD
+  date: String!
+  newContent: Int!
+  totalVotes: Int!
+  totalStaked: BigInt!
+  totalSlashed: BigInt!
+}
+
+# Helper for global stats
+type GlobalStats @entity {
+  id: ID!
+  totalContent: Int!
+  totalStakers: Int!
+  totalStaked: BigInt!
+  totalVotes: Int!
+  totalSlashed: BigInt!
+}
